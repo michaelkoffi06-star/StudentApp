@@ -1,0 +1,19 @@
+**Servlets** sont des classes Java qui reçoivent les requêtes HTTP du navigateur et décident quoi faire : récupérer des données, les traiter, puis renvoyer une réponse. Dans votre projet, `StudentServlet.java` joue ce rôle — il intercepte chaque action (`insert`, `edit`, `delete`...) et orchestre le reste.
+
+**JSP (Jakarta Server Pages)** sont des fichiers HTML enrichis de balises Java. Ils servent uniquement à afficher les données à l'utilisateur. Dans votre projet, `list.jsp` et `form.jsp` reçoivent les données préparées par la servlet et génèrent le HTML final envoyé au navigateur.
+
+**JDBC (Java Database Connectivity)** est l'API Java qui permet de parler à une base de données. C'est lui qui établit la connexion, envoie les requêtes SQL (`SELECT`, `INSERT`, `UPDATE`, `DELETE`) et récupère les résultats. Dans votre projet, `StudentDAO.java` utilise JDBC pour toutes les opérations sur la table `student`.
+
+**MySQL** est le système de gestion de base de données qui stocke physiquement vos données. C'est lui qui reçoit les requêtes SQL envoyées via JDBC et retourne les résultats. Dans votre projet, il héberge la base `tp1_db` et la table `student`.
+
+**Apache Tomcat** est le serveur d'application qui fait tourner votre application Java. C'est lui qui écoute les requêtes HTTP sur le port 8080, charge votre fichier WAR, et transmet les requêtes aux bonnes servlets.
+
+---
+
+**L'architecture MVC** organise tout ça en trois couches avec des rôles bien séparés :
+
+- **Modèle (M)** → `Student.java` + `StudentDAO.java` : représente les données et gère les accès à la base via JDBC/MySQL
+- **Vue (V)** → `list.jsp` + `form.jsp` : affiche les données à l'utilisateur, sans aucune logique métier
+- **Contrôleur (C)** → `StudentServlet.java` : fait le lien entre les deux, reçoit les requêtes, interroge le modèle, et choisit quelle vue afficher
+
+Tomcat est le cadre qui fait fonctionner l'ensemble, et JDBC est le câble qui relie le code Java à MySQL.
